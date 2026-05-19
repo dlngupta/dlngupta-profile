@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lakshmi Narayana Gupta | Senior Full Stack Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-card: #1c2333;
+      --accent-primary: #10b981;
+      --accent-secondary: #f59e0b;
+      --accent-glow: rgba(16, 185, 129, 0.15);
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: rgba(255,255,255,0.08);
+      --font-heading: 'Poppins', sans-serif;
+      --font-code: 'Fira Code', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-heading);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 10px; }
+
+    /* ===== GRID BACKGROUND ===== */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(16,185,129,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16,185,129,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(13,17,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .nav-logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      font-family: var(--font-code);
+      cursor: default;
+      position: relative;
+      user-select: none;
+      transition: color 0.2s;
+    }
+
+    .nav-logo span { color: var(--text-primary); transition: color 0.2s; }
+
+    .nav-logo:hover span { color: var(--accent-secondary); }
+
+    .nav-logo:hover {
+      animation: glitch 0.4s linear;
+    }
+
+    @keyframes glitch {
+      0%   { transform: none;          text-shadow: none; }
+      10%  { transform: translateX(-2px); text-shadow: 2px 0 var(--accent-secondary); }
+      20%  { transform: translateX(2px);  text-shadow: -2px 0 #60a5fa; }
+      30%  { transform: translateX(-1px); text-shadow: 1px 0 var(--accent-secondary); }
+      40%  { transform: skewX(-5deg);   text-shadow: -2px 0 #60a5fa; }
+      50%  { transform: none;            text-shadow: none; }
+      60%  { transform: translateX(2px); text-shadow: 2px 0 var(--accent-primary); }
+      70%  { transform: skewX(3deg);     text-shadow: -1px 0 var(--accent-secondary); }
+      80%  { transform: translateX(-1px);text-shadow: 1px 0 #60a5fa; }
+      100% { transform: none;            text-shadow: none; }
+    }
+
+    /* Typewriter */
+    .typewriter-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    #typewriter-text {
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--accent-primary);
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.75s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent-primary);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--accent-primary); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ===== SECTION BASE ===== */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 90px 80px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-code);
+      font-size: 0.78rem;
+      color: var(--accent-primary);
+      background: var(--accent-glow);
+      border: 1px solid rgba(16,185,129,0.3);
+      border-radius: 20px;
+      padding: 4px 14px;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-title span { color: var(--accent-primary); }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 48px;
+      max-width: 560px;
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 80px;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(16,185,129,0.3);
+      border-radius: 30px;
+      padding: 6px 18px;
+      font-size: 0.82rem;
+      color: var(--accent-primary);
+      font-family: var(--font-code);
+      margin-bottom: 24px;
+    }
+
+    .hero-badge .dot {
+      width: 7px; height: 7px;
+      background: var(--accent-primary);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    .hero-name {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero-name .highlight {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-title {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .hero-title strong { color: var(--text-primary); font-weight: 600; }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 36px;
+      max-width: 620px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .hero-tag {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-family: var(--font-code);
+    }
+
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+
+    .btn-primary {
+      padding: 12px 28px;
+      background: var(--accent-primary);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover { background: #0ea572; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(16,185,129,0.3); }
+
+    .btn-outline {
+      padding: 12px 28px;
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-heading);
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover { border-color: var(--accent-primary); color: var(--accent-primary); transform: translateY(-2px); }
+
+    .hero-socials { display: flex; gap: 16px; }
+
+    .social-icon {
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .social-icon:hover { border-color: var(--accent-primary); color: var(--accent-primary); transform: translateY(-2px); }
+
+    /* ===== STATS ===== */
+    #stats {
+      padding: 40px 80px;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-num {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent-primary);
+      font-family: var(--font-code);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .about-text p strong { color: var(--text-primary); }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .highlight-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .highlight-card:hover { border-color: rgba(16,185,129,0.4); }
+
+    .highlight-icon {
+      width: 38px; height: 38px;
+      background: var(--accent-glow);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent-primary);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .highlight-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+    .highlight-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* ===== SKILLS ===== */
+    #skills { background: var(--bg-secondary); }
+
+    .skills-bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--card-accent, var(--accent-primary));
+      border-radius: 14px 14px 0 0;
+    }
+
+    .skill-card::after {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: var(--card-accent, var(--accent-primary));
+      opacity: 0.04;
+      transition: opacity 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .skill-card:hover::after { opacity: 0.08; }
+
+    .skill-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .skill-card-icon {
+      width: 36px; height: 36px;
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem;
+      background: rgba(255,255,255,0.05);
+      color: var(--card-accent, var(--accent-primary));
+      flex-shrink: 0;
+    }
+
+    .skill-card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .skill-card-count {
+      margin-left: auto;
+      font-size: 0.72rem;
+      font-family: var(--font-code);
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.04);
+      padding: 2px 8px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      color: var(--text-secondary);
+      transition: all 0.2s;
+      cursor: default;
+      white-space: nowrap;
+    }
+
+    .skill-pill:hover {
+      background: rgba(255,255,255,0.08);
+      color: var(--text-primary);
+      border-color: var(--card-accent, var(--accent-primary));
+    }
+
+    /* Wide card spans 2 cols */
+    .skill-card.wide { grid-column: span 2; }
+
+    @media (max-width: 900px) {
+      .skills-bento { grid-template-columns: repeat(2, 1fr); }
+      .skill-card.wide { grid-column: span 2; }
+    }
+
+    @media (max-width: 600px) {
+      .skills-bento { grid-template-columns: 1fr; }
+      .skill-card.wide { grid-column: span 1; }
+    }
+
+    /* ===== EXPERIENCE TIMELINE ===== */
+    .timeline { position: relative; padding-left: 32px; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 6px; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent-primary), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 48px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -38px; top: 6px;
+      width: 12px; height: 12px;
+      background: var(--accent-primary);
+      border-radius: 50%;
+      border: 2px solid var(--bg-primary);
+      box-shadow: 0 0 0 4px rgba(16,185,129,0.2);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .timeline-company {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .timeline-period {
+      font-size: 0.8rem;
+      font-family: var(--font-code);
+      color: var(--accent-primary);
+      background: var(--accent-glow);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .timeline-role {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .project-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 14px;
+      overflow: hidden;
+    }
+
+    .project-block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .project-block-header:hover { background: rgba(255,255,255,0.02); }
+
+    .project-block-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+    }
+
+    .project-block-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: var(--font-code);
+    }
+
+    .project-block-body {
+      padding: 0 18px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+
+    .project-block-body.open {
+      max-height: 900px;
+      padding: 0 18px 18px;
+    }
+
+    .project-tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .tech-pill {
+      font-size: 0.72rem;
+      font-family: var(--font-code);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 8px;
+      color: var(--text-muted);
+    }
+
+    .project-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .project-bullets li {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .project-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent-primary);
+      font-size: 0.7rem;
+      top: 2px;
+    }
+
+    .chevron {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      transition: transform 0.3s;
+    }
+
+    .chevron.open { transform: rotate(180deg); }
+
+    /* ===== PROJECTS ===== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .project-card:hover { border-color: rgba(16,185,129,0.3); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+    .project-card:hover::before { opacity: 1; }
+
+    .project-card-icon {
+      width: 44px; height: 44px;
+      background: var(--accent-glow);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    .project-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .project-card .client {
+      font-size: 0.78rem;
+      color: var(--accent-secondary);
+      font-family: var(--font-code);
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .project-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    /* ===== AWARDS ===== */
+    #awards { background: var(--bg-secondary); }
+
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .award-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: all 0.3s;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .award-card:hover { border-color: rgba(245,158,11,0.4); transform: translateY(-3px); }
+
+    .award-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .award-name {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .award-org {
+      font-size: 0.8rem;
+      font-family: var(--font-code);
+      color: var(--accent-secondary);
+      margin-bottom: 10px;
+    }
+
+    .award-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .contact-text h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .contact-text p {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .contact-item:hover { color: var(--accent-primary); }
+
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .contact-cta {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .contact-cta h4 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+    .contact-cta p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 24px; line-height: 1.6; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 28px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p { font-size: 0.82rem; color: var(--text-muted); }
+    footer span { color: var(--accent-primary); }
+
+    /* ===== SCROLL TO TOP ===== */
+    #scrollTop {
+      position: fixed;
+      bottom: 32px; right: 32px;
+      width: 44px; height: 44px;
+      background: var(--accent-primary);
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s;
+      z-index: 99;
+    }
+
+    #scrollTop.visible { opacity: 1; pointer-events: all; }
+    #scrollTop:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(16,185,129,0.4); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ===== RESPONSIVE ===== */
+    /* ===== HAMBURGER ===== */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 200;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ===== MOBILE MENU DRAWER ===== */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(13,17,23,0.97);
+      backdrop-filter: blur(16px);
+      z-index: 150;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-menu a {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .mobile-menu a:hover { color: var(--accent-primary); }
+
+    .mobile-menu-logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      font-family: var(--font-code);
+      margin-bottom: 12px;
+    }
+
+    .mobile-menu-logo span { color: var(--text-primary); }
+
+    .mobile-menu-divider {
+      width: 40px;
+      height: 2px;
+      background: var(--accent-primary);
+      border-radius: 2px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      section { padding: 80px 40px; }
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 70px 20px; }
+      nav { padding: 14px 20px; }
+      #hero { padding: 100px 20px 60px; min-height: auto; }
+      #stats { padding: 36px 20px; }
+
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-name { font-size: 2.4rem; }
+      .hero-desc { font-size: 0.9rem; }
+      .hero-btns { flex-direction: column; gap: 12px; }
+      .hero-btns a { width: 100%; justify-content: center; }
+      .hero-tags { gap: 8px; }
+
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .stat-num { font-size: 2rem; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+
+      .timeline { padding-left: 20px; }
+      .timeline-item::before { left: -26px; }
+      .timeline-header { flex-direction: column; gap: 6px; }
+      .timeline-company { font-size: 0.95rem; }
+
+      .projects-grid { grid-template-columns: 1fr; }
+
+      .awards-grid { grid-template-columns: 1fr; }
+      .award-card { flex-direction: column; gap: 12px; }
+
+      .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+      .contact-cta { padding: 28px 20px; }
+
+      .section-title { font-size: 1.8rem; }
+      .skills-categories { gap: 20px; }
+
+      footer { padding: 20px; flex-direction: column; gap: 6px; text-align: center; }
+
+      #scrollTop { bottom: 20px; right: 20px; width: 40px; height: 40px; font-size: 0.9rem; }
+
+      .project-block-header { padding: 12px 14px; flex-wrap: wrap; gap: 6px; }
+      .project-block-body.open { padding: 0 14px 14px; }
+    }
+
+    @media (max-width: 420px) {
+      .hero-name { font-size: 1.9rem; }
+      .hero-badge { font-size: 0.75rem; }
+      .btn-primary, .btn-outline { font-size: 0.82rem; padding: 10px 20px; }
+      .stat-num { font-size: 1.7rem; }
+      .section-title { font-size: 1.5rem; }
+      .mobile-menu a { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<canvas id="techCanvas" style="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:1;"></canvas>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="nav-logo">&lt;<span>LNG</span> /&gt;</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-logo">&lt;<span>LNG</span> /&gt;</div>
+  <div class="mobile-menu-divider"></div>
+  <a href="#about"      onclick="closeMenu()">About</a>
+  <a href="#skills"     onclick="closeMenu()">Skills</a>
+  <a href="#experience" onclick="closeMenu()">Experience</a>
+  <a href="#projects"   onclick="closeMenu()">Projects</a>
+  <a href="#education"  onclick="closeMenu()">Education</a>
+  <a href="#awards"     onclick="closeMenu()">Awards</a>
+  <a href="#contact"    onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Available for Opportunities
+    </div>
+    <h1 class="hero-name">
+      Lakshmi Narayana<br />
+      <span class="highlight">Gupta</span>
+    </h1>
+    <div class="hero-title">
+      I'm a <span class="typewriter-wrap"><span id="typewriter-text"></span><span class="cursor"></span></span>
+    </div>
+    <p class="hero-desc">
+      Building enterprise-grade .NET and Angular applications with 6+ years of experience.
+      Agentic AI practitioner with Claude Code (Opus) and Microsoft Copilot.
+      US onsite experience at WellSky. Based in Hyderabad, India.
+    </p>
+    <div class="hero-tags">
+      <span class="hero-tag">.NET 8</span>
+      <span class="hero-tag">Angular 20</span>
+      <span class="hero-tag">Agentic AI</span>
+      <span class="hero-tag">Playwright</span>
+      <span class="hero-tag">GCP · K8s · Terraform</span>
+      <span class="hero-tag">Healthcare RCM</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary"><i class="fas fa-envelope"></i> Get In Touch</a>
+      <a href="#projects" class="btn-outline"><i class="fas fa-code"></i> View Projects</a>
+      <a href="../Lakshmi_Gupta_Resume_ATS.html" target="_blank" class="btn-outline"><i class="fas fa-file-alt"></i> Resume</a>
+    </div>
+    <div class="hero-socials">
+      <a href="https://linkedin.com/in/lakshmi-narayana-gupta-b64916101" target="_blank" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+      <a href="mailto:dln.gupta5@gmail.com" class="social-icon"><i class="fas fa-envelope"></i></a>
+      <a href="tel:+919505883727" class="social-icon"><i class="fas fa-phone"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<div id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Enterprise Projects</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Industry Awards</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">15K+</div>
+      <div class="stat-label">Users Served</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-tag"><i class="fas fa-user"></i> About Me</div>
+    <h2 class="section-title">Who I <span>Am</span></h2>
+    <p class="section-subtitle">A passionate full-stack developer building impactful healthcare solutions.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm a <strong>Senior Full Stack Developer and Technical Lead</strong> at CitiusTech with over 6 years of hands-on experience building enterprise healthcare applications. I specialize in <strong>.NET 8, Angular 20, microservices architecture</strong>, and cloud-native solutions.
+      </p>
+      <p>
+        I had the privilege of working <strong>onsite at WellSky's US office</strong>, collaborating directly with American clients and cross-functional teams to deliver the Home Revenue Cycle Management platform. This experience gave me deep exposure to US healthcare workflows and enterprise delivery at scale.
+      </p>
+      <p>
+        I'm also passionate about <strong>Agentic AI</strong> — I actively use Claude Code (Opus) and Microsoft Copilot to build custom AI agents, automate workflows, and accelerate development cycles. I was recognized as a <strong>"Big Hitter"</strong> at CitiusTech's Gen AI League for driving GitHub Copilot adoption across the organization.
+      </p>
+      <p>
+        Outside of code, I'm committed to mentoring junior developers, writing clean maintainable code, and staying at the forefront of AI-driven development practices.
+      </p>
+    </div>
+    <div class="about-highlights reveal">
+      <div class="highlight-card">
+        <div class="highlight-icon"><i class="fas fa-globe"></i></div>
+        <div>
+          <h4>US Onsite Experience</h4>
+          <p>Worked onsite at WellSky's US office, collaborating directly with American clients on enterprise healthcare RCM solutions.</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon"><i class="fas fa-robot"></i></div>
+        <div>
+          <h4>Agentic AI Practitioner</h4>
+          <p>Built custom Claude Code agents and Microsoft Copilot workflows, reducing development cycle time by 40%.</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon"><i class="fas fa-users"></i></div>
+        <div>
+          <h4>Team Leadership</h4>
+          <p>Led teams of 5+ developers through cloud migration and modernization projects, mentoring 3 juniors to promotions.</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon"><i class="fas fa-vial"></i></div>
+        <div>
+          <h4>Test Automation Expert</h4>
+          <p>Built Playwright (UI + API) and Selenium WebDriver (C#) automation frameworks reducing manual QA effort by 50–60%.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills">
+  <div class="reveal">
+    <div class="section-tag"><i class="fas fa-code"></i> Tech Stack</div>
+    <h2 class="section-title">Skills &amp; <span>Technologies</span></h2>
+    <p class="section-subtitle">Click a category to explore the technologies I work with.</p>
+  </div>
+
+  <div class="skills-bento reveal">
+
+    <!-- Backend -->
+    <div class="skill-card" style="--card-accent:#10b981;">
+      <div class="skill-card-header">
+        <div class="skill-card-icon"><i class="fas fa-server"></i></div>
+        <div class="skill-card-title">Backend</div>
+        <div class="skill-card-count">6 skills</div>
+      </div>
+      <div class="skill-pills">
+        <span class="skill-pill">.NET 8</span>
+        <span class="skill-pill">ASP.NET Core</span>
+        <span class="skill-pill">ASP.NET MVC</span>
+        <span class="skill-pill">Web API</span>
+        <span class="skill-pill">Entity Framework</span>
+        <span class="skill-pill">C#</span>
+      </div>
+    </div>
+
+    <!-- Frontend -->
+    <div class="skill-card" style="--card-accent:#34d399;">
+      <div class="skill-card-header">
+        <div class="skill-card-icon"><i class="fas fa-laptop-code"></i></div>
+        <div class="skill-card-title">Frontend</div>
+        <div class="skill-card-count">8 skills</div>
+      </div>
+      <div class="skill-pills">
+        <span class="skill-pill">Angular 20</span>
+        <span class="skill-pill">TypeScript</span>
+        <span class="skill-pill">RxJS</span>
+        <span class="skill-pill">JavaScript</span>
+        <span class="skill-pill">HTML5 / CSS3</span>
+        <span class="skill-pill">PrimeNG</span>
+        <span class="skill-pill">UITK</span>
+        <span class="skill-pill">MUI</span>
+      </div>
+    </div>
+
+    <!-- Databases -->
+    <div class="skill-card" style="--card-accent:#60a5fa;">
+      <div class="skill-card-header">
+        <div class="skill-card-icon"><i class="fas fa-database"></i></div>
+        <div class="skill-card-title">Databases</div>
+        <div class="skill-card-count">4 skills</div>
+      </div>
+      <div class="skill-pills">
+        <span class="skill-pill">PostgreSQL</span>
+        <span class="skill-pill">SQL Server</span>
+        <span class="skill-pill">MongoDB</span>
+        <span class="skill-pill">Google BigQuery</span>
+      </div>
+    </div>
+
+    <!-- AI — wide card, stands out -->
+    <div class="skill-card wide" style="--card-accent:#f59e0b;">
+      <div class="skill-card-header">
+        <div class="skill-card-icon"><i class="fas fa-robot"></i></div>
+        <div class="skill-card-title">AI &amp; Agentic Tools</div>
+        <div class="skill-card-count">6 skills</div>
+      </div>
+      <div class="skill-pills">
+        <span class="skill-pill">Claude Code (Opus)</span>
+        <span class="skill-pill">Claude API</span>
+        <span class="skill-pill">Microsoft Copilot</span>
+        <span class="skill-pill">GitHub Copilot</span>
+        <span class="skill-pill">Prompt Engineering</span>
+        <span class="skill-pill">Agentic AI Workflows</span>
+      </div>
+    </div>
+
+    <!-- Cloud & DevOps -->
+    <div class="skill-card" style="--card-accent:#a78bfa;">
+      <div class="skill-card-header">
+        <div class="skill-card-icon"><i class="fas fa-cloud"></i></div>
+        <div class="skill-card-title">Cloud &amp; DevOps</div>
+        <div class="skill-card-count">7 skills</div>
+      </div>
+      <div class="skill-pills">
+        <span class="skill-pill">Microsoft Azure</span>
+        <span class="skill-pill">GCP</span>
+        <span class="skill-pill">Terraform</span>
+        <span class="skill-pill">Kubernetes</span>
+        <span class="skill-pill">Helm Charts</span>
+        <span class="skill-pill">Azure DevOps</span>
+        <span class="skill-pill">CI/CD Pipelines</span>
+      </div>
+    </div>
+
+    <!-- Testing -->
+    <div class="skill-card" style="--card-accent:#fb7185;">
+      <div class="skill-card-header">
+        <div class="skill-card-icon"><i class="fas fa-vial"></i></div>
+        <div class="skill-card-title">Testing &amp; Automation</div>
+        <div class="skill-card-count">6 skills</div>
+      </div>
+      <div class="skill-pills">
+        <span class="skill-pill">Playwright (UI &amp; API)</span>
+        <span class="skill-pill">Selenium WebDriver (C#)</span>
+        <span class="skill-pill">xUnit</span>
+        <span class="skill-pill">NUnit</span>
+        <span class="skill-pill">Jasmine / Karma</span>
+        <span class="skill-pill">Moq</span>
+      </div>
+    </div>
+
+    <!-- Other -->
+    <div class="skill-card wide" style="--card-accent:#94a3b8;">
+      <div class="skill-card-header">
+        <div class="skill-card-icon"><i class="fas fa-wrench"></i></div>
+        <div class="skill-card-title">Practices &amp; Tools</div>
+        <div class="skill-card-count">7 skills</div>
+      </div>
+      <div class="skill-pills">
+        <span class="skill-pill">OAuth 2.0 / Okta / JWT</span>
+        <span class="skill-pill">Microservices</span>
+        <span class="skill-pill">REST APIs</span>
+        <span class="skill-pill">SOLID Principles</span>
+        <span class="skill-pill">Agile / Scrum</span>
+        <span class="skill-pill">Git / GitHub</span>
+        <span class="skill-pill">SonarQube</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience">
+  <div class="reveal">
+    <div class="section-tag"><i class="fas fa-briefcase"></i> Career</div>
+    <h2 class="section-title">Work <span>Experience</span></h2>
+    <p class="section-subtitle">My professional journey across healthcare and enterprise technology.</p>
+  </div>
+  <div class="timeline reveal">
+
+    <!-- CitiusTech -->
+    <div class="timeline-item">
+      <div class="timeline-header">
+        <div class="timeline-company">CitiusTech Healthcare PVT LTD</div>
+        <div class="timeline-period">Mar 2021 – Present</div>
+      </div>
+      <div class="timeline-role">Technical Lead / Senior Full Stack Developer · Hyderabad, India</div>
+
+      <!-- WellSky -->
+      <div class="project-block">
+        <div class="project-block-header" onclick="toggleProject(this)">
+          <div>
+            <div class="project-block-title">WellSky Home Revenue Cycle Management (RCM)</div>
+            <div class="project-block-meta">Client: WellSky · Feb 2024 – Present · US Onsite</div>
+          </div>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="project-block-body">
+          <div class="project-tech-row">
+            <span class="tech-pill">.NET 8</span><span class="tech-pill">Angular 20</span><span class="tech-pill">PostgreSQL</span>
+            <span class="tech-pill">BigQuery</span><span class="tech-pill">Okta OAuth 2.0</span><span class="tech-pill">GCP</span>
+            <span class="tech-pill">Terraform</span><span class="tech-pill">Kubernetes</span><span class="tech-pill">Helm</span>
+            <span class="tech-pill">Playwright</span><span class="tech-pill">Claude Code (Opus)</span><span class="tech-pill">Microsoft Copilot</span>
+          </div>
+          <ul class="project-bullets">
+            <li>Deployed onsite at WellSky's US office, collaborating directly with client stakeholders and cross-functional teams to gather requirements, align delivery, and accelerate project outcomes.</li>
+            <li>Developed and maintained 3 .NET 8 microservices (ARService, ADRService, ARAnalyticsService) following layered architecture (Controller → Action → Repository → SQL), improving code maintainability and testability across the platform.</li>
+            <li>Built and enhanced Angular 20 frontend applications (RCM UI, ADR UI) with TypeScript, delivering responsive interfaces used by billing teams across Home Health, Hospice, and Personal Care business units.</li>
+            <li>Designed RESTful APIs for PostgreSQL and BigQuery data access, handling complex Accounts Receivable queries and denial analytics workflows serving multiple business units.</li>
+            <li>Implemented OAuth 2.0 authentication using Okta with dual-auth support (EHR + Okta JWT), securing service-to-service communication with role-based access control across all microservices.</li>
+            <li>Contributed to deploying UI and API services on GCP using Terraform for infrastructure provisioning, Kubernetes for container orchestration, and Helm Charts for release management.</li>
+            <li>Configured and maintained Azure DevOps CI/CD pipelines enforcing 80% code coverage gate with xUnit tests, enabling automated zero-downtime deployments.</li>
+            <li>Led Angular upgrade from v18 to v20 including Material component migrations, resolving breaking changes with zero production regressions across both applications.</li>
+            <li>Pioneered Agentic AI adoption using Claude Code (Opus) — built custom agents and slash-command skills for codebase analysis, SQL extraction, pipeline debugging, and cross-service flow tracing, reducing development cycle time by 40%.</li>
+            <li>Leveraged Microsoft Copilot and GitHub Copilot for intelligent code completion, test generation, and code reviews, improving code quality and accelerating feature delivery across the team.</li>
+            <li>Built end-to-end Playwright test automation framework for both UI and API testing across all 3 microservices, automating critical regression flows and reducing manual QA effort by 50%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- OPAS -->
+      <div class="project-block">
+        <div class="project-block-header" onclick="toggleProject(this)">
+          <div>
+            <div class="project-block-title">OPAS — Cloud Migration and Modernization</div>
+            <div class="project-block-meta">Client: Optum · Mar 2021 – Jan 2024</div>
+          </div>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="project-block-body">
+          <div class="project-tech-row">
+            <span class="tech-pill">.NET Core</span><span class="tech-pill">Angular</span><span class="tech-pill">SQL Server</span>
+            <span class="tech-pill">Entity Framework</span><span class="tech-pill">Azure</span><span class="tech-pill">UITK</span>
+            <span class="tech-pill">Selenium WebDriver (C#)</span><span class="tech-pill">Azure DevOps</span>
+          </div>
+          <ul class="project-bullets">
+            <li>Optum Case (Physician) Advisor Services is a clinically aware artificial intelligence platform combining deep learning and NLP with workflow technologies. Built on data from over 15 million real-life medical necessity case reviews, it applies deep learning techniques to teach CA technology systems how to quickly and accurately recognize cases requiring a physician advisor's review — helping hospitals reduce denial rates, improve appropriate reimbursement, and minimize audit risk.</li>
+            <li>Led a team of 5 developers through the full cloud migration lifecycle, conducting architecture reviews, code reviews, and sprint planning that improved on-time delivery by 25%.</li>
+            <li>Architected and developed RESTful APIs using .NET Core and Entity Framework, serving 10,000+ daily requests for case review and physician advisor workflows.</li>
+            <li>Designed Azure Functions and Queue-based event processing for asynchronous case analysis workflows, improving system throughput by 40%.</li>
+            <li>Migrated legacy on-premises services to Azure App Services with Blob Storage integration, achieving 99.9% uptime and reducing infrastructure costs by 35%.</li>
+            <li>Built reusable Angular component library with UITK data grids, reducing feature development time by 30% across the team.</li>
+            <li>Implemented CI/CD pipelines using Azure DevOps for automated testing, code quality checks, and zero-downtime deployments across all environments.</li>
+            <li>Built automated UI regression test suites using Selenium WebDriver with C#, covering critical user workflows and reducing manual testing cycles by 60%.</li>
+            <li>Mentored 3 junior developers through pair programming and code reviews, resulting in 2 promotions within the team.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TheraNest -->
+      <div class="project-block">
+        <div class="project-block-header" onclick="toggleProject(this)">
+          <div>
+            <div class="project-block-title">TheraNest Modernization</div>
+            <div class="project-block-meta">Client: Therapy Brands</div>
+          </div>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="project-block-body">
+          <div class="project-tech-row">
+            <span class="tech-pill">.NET Core</span><span class="tech-pill">Angular</span><span class="tech-pill">MongoDB</span>
+            <span class="tech-pill">SQL Server</span><span class="tech-pill">MUI</span><span class="tech-pill">Azure</span>
+          </div>
+          <ul class="project-bullets">
+            <li>TheraNest is a comprehensive web-based mental health platform for solo practitioners, large practices, and non-profits, offering patient scheduling, progress notes, billing services, and a dedicated client portal.</li>
+            <li>Developed full-stack features for patient scheduling and billing modules using .NET Core APIs and Angular with MUI components, serving 5,000+ active practitioners.</li>
+            <li>Designed MongoDB document schemas for flexible clinical data storage, optimizing query performance by 45% through strategic indexing and aggregation pipeline tuning.</li>
+            <li>Built responsive data grid interfaces using MUI for patient records management, enabling practitioners to manage 3x more records per session.</li>
+            <li>Implemented secure authentication and authorization for the client portal, ensuring HIPAA compliance across all patient-facing features and data access.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Newt Global -->
+    <div class="timeline-item">
+      <div class="timeline-header">
+        <div class="timeline-company">Newt Global India PVT LTD</div>
+        <div class="timeline-period">Dec 2019 – Feb 2021</div>
+      </div>
+      <div class="timeline-role">Software Engineer · Chennai, India</div>
+      <div class="project-block">
+        <div class="project-block-header" onclick="toggleProject(this)">
+          <div>
+            <div class="project-block-title">iTOC — IT Advisory Oversight Committee Tool</div>
+            <div class="project-block-meta">Dec 2019 – Feb 2021</div>
+          </div>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="project-block-body">
+          <div class="project-tech-row">
+            <span class="tech-pill">.NET Core</span><span class="tech-pill">ASP.NET MVC</span><span class="tech-pill">Angular</span>
+            <span class="tech-pill">TypeScript</span><span class="tech-pill">SQL Server</span>
+            <span class="tech-pill">PrimeNG</span><span class="tech-pill">UITK</span><span class="tech-pill">MUI</span>
+          </div>
+          <ul class="project-bullets">
+            <li>Developed reusable Angular component libraries with TypeScript, creating 20+ shared components (data tables, form controls, filters) that reduced UI development time by 40% across 3 project teams.</li>
+            <li>Built and maintained RESTful APIs using .NET Core for healthcare data processing modules, handling patient records and scheduling workflows.</li>
+            <li>Designed and optimized SQL Server database schemas, writing complex stored procedures and queries that improved report generation performance by 50%.</li>
+            <li>Delivered high-performance paginated data views using PrimeNG, UITK, and MUI for large datasets of 100K+ records.</li>
+            <li>Authored Technical Design Documents (TDD) and Unit Test Documents (UTD) for all feature implementations, ensuring maintainability and knowledge transfer.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects" style="background: var(--bg-secondary);">
+  <div class="reveal">
+    <div class="section-tag"><i class="fas fa-layer-group"></i> Work</div>
+    <h2 class="section-title">Featured <span>Projects</span></h2>
+    <p class="section-subtitle">Enterprise solutions delivered across healthcare domains.</p>
+  </div>
+  <div class="projects-grid reveal">
+    <div class="project-card">
+      <div class="project-card-icon">🏥</div>
+      <h3>WellSky Home RCM</h3>
+      <div class="client">Client: WellSky · US Onsite</div>
+      <p>Multi-service Revenue Cycle Management platform for Accounts Receivable, Denial Management, and Analytics across Home Health, Hospice, and Personal Care units. 3 .NET 8 microservices + Angular 20 UIs deployed on GCP.</p>
+      <div class="project-card-tags">
+        <span class="tech-pill">.NET 8</span><span class="tech-pill">Angular 20</span><span class="tech-pill">GCP</span><span class="tech-pill">BigQuery</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-icon">⚕️</div>
+      <h3>OPAS — Physician Advisor Services</h3>
+      <div class="client">Client: Optum</div>
+      <p>Clinically aware AI combining deep learning and NLP with workflow technologies. Built on 15M+ real-life medical necessity case reviews, it accurately identifies cases requiring physician advisor review — helping hospitals reduce denial rates, improve reimbursement, and minimize audit risk.</p>
+      <div class="project-card-tags">
+        <span class="tech-pill">.NET Core</span><span class="tech-pill">Angular</span><span class="tech-pill">Azure</span><span class="tech-pill">SQL Server</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-icon">🧠</div>
+      <h3>TheraNest Modernization</h3>
+      <div class="client">Client: Therapy Brands</div>
+      <p>Full modernization of a mental health SaaS platform serving 5,000+ practitioners. Features include patient scheduling, progress notes, billing services, and a HIPAA-compliant client portal for counselors and psychologists.</p>
+      <div class="project-card-tags">
+        <span class="tech-pill">.NET Core</span><span class="tech-pill">Angular</span><span class="tech-pill">MongoDB</span><span class="tech-pill">MUI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDUCATION ===== -->
+<section id="education" style="background: var(--bg-secondary);">
+  <div class="reveal">
+    <div class="section-tag"><i class="fas fa-graduation-cap"></i> Education</div>
+    <h2 class="section-title">Academic <span>Background</span></h2>
+    <p class="section-subtitle">The foundation behind my technical journey.</p>
+  </div>
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="timeline-header">
+        <div class="timeline-company">Dr. Samuel George Institute of Engineering &amp; Technology</div>
+        <div class="timeline-period">2011 – 2015</div>
+      </div>
+      <div class="timeline-role">Bachelor of Technology — Electronics &amp; Communication Engineering · Ongole, India</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-header">
+        <div class="timeline-company">Sri Sadhana Junior College</div>
+        <div class="timeline-period">2009 – 2011</div>
+      </div>
+      <div class="timeline-role">Intermediate (MPC) · Ongole, India</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AWARDS ===== -->
+<section id="awards">
+  <div class="reveal">
+    <div class="section-tag"><i class="fas fa-trophy"></i> Recognition</div>
+    <h2 class="section-title">Awards &amp; <span>Honors</span></h2>
+    <p class="section-subtitle">Recognition for technical excellence and innovation.</p>
+  </div>
+  <div class="awards-grid reveal">
+    <div class="award-card">
+      <div class="award-icon">🏆</div>
+      <div>
+        <div class="award-name">Special Jury Award — Gen AI League</div>
+        <div class="award-org">CitiusTech · Re-imaGen AI · May 2024</div>
+        <div class="award-desc">
+          Won as part of "The GenBridgers" (Therapy Brands team) at CitiusTech's inaugural Gen AI League Season 1 — Delivery Transformation. Recognized as a <strong>"Big Hitter"</strong> for identifying multiple GitHub Copilot use cases and authoring the enterprise-wide Copilot adoption playbook. The team built the first enterprise-wide Gen AI task force, working directly with the CTO to drive product productivity across migration, development, and QA workflows.
+        </div>
+      </div>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">⭐</div>
+      <div>
+        <div class="award-name">Impact Contributor Award</div>
+        <div class="award-org">CitiusTech · Dec 2024</div>
+        <div class="award-desc">
+          Recognized for exceptional technical performance in a critical .NET code migration assignment. Despite being engaged at a crucial juncture, quickly adapted and delivered outstanding results under pressure. Deep expertise and dedication were key to the project's success — commended for tackling complex challenges under tight timelines.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certifications -->
+  <div style="margin-top: 40px;" class="reveal">
+    <div class="section-tag" style="margin-bottom: 20px;"><i class="fas fa-certificate"></i> Certifications</div>
+    <div class="award-card" style="max-width: 480px;">
+      <div class="award-icon">📜</div>
+      <div>
+        <div class="award-name">L2 .NET Developer Certified</div>
+        <div class="award-org">CitiusTech</div>
+        <div class="award-desc">Internal certification recognizing advanced proficiency in .NET development and software engineering practices.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" style="background: var(--bg-secondary);">
+  <div class="reveal">
+    <div class="section-tag"><i class="fas fa-paper-plane"></i> Contact</div>
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+    <p class="section-subtitle">Open to full-time roles, consulting, and collaborations.</p>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="contact-text">
+      <h3>Let's work <span style="color:var(--accent-primary)">together</span></h3>
+      <p>Whether you're looking for a senior full-stack developer, a technical lead, or someone to help build Agentic AI workflows — I'd love to connect and explore how I can contribute to your team.</p>
+      <div class="contact-items">
+        <a href="mailto:dln.gupta5@gmail.com" class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+          dln.gupta5@gmail.com
+        </a>
+        <a href="tel:+919505883727" class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+          +91 95058 83727
+        </a>
+        <a href="https://linkedin.com/in/lakshmi-narayana-gupta-b64916101" target="_blank" class="contact-item">
+          <div class="contact-item-icon"><i class="fab fa-linkedin-in"></i></div>
+          linkedin.com/in/lakshmi-narayana-gupta-b64916101
+        </a>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+          Hyderabad, India
+        </div>
+      </div>
+    </div>
+    <div class="contact-cta">
+      <h4>Open to Opportunities</h4>
+      <p>Senior Full Stack Developer roles, Technical Lead positions, US onsite / hybrid / remote — both product companies and consulting engagements.</p>
+      <a href="mailto:dln.gupta5@gmail.com" class="btn-primary" style="display:inline-flex; margin-bottom: 14px;">
+        <i class="fas fa-envelope"></i> Send Me an Email
+      </a>
+      <br/>
+      <a href="https://linkedin.com/in/lakshmi-narayana-gupta-b64916101" target="_blank" class="btn-outline" style="display:inline-flex;">
+        <i class="fab fa-linkedin-in"></i> Connect on LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2026 <span>Lakshmi Narayana Gupta</span> · Built with ❤️ in Hyderabad</p>
+  <p>Senior Full Stack Developer · <span>CitiusTech</span></p>
+</footer>
+
+<!-- ===== SCROLL TO TOP ===== -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+  // ===== HAMBURGER MENU =====
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const burger = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    burger.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Close menu on Escape key
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+  // ===== TYPEWRITER EFFECT =====
+  (function() {
+    const roles = [
+      'Technical Lead',
+      'Senior Full Stack Developer',
+      'Agentic AI Practitioner',
+      '.NET 8 & Angular Expert',
+      'Cloud & DevOps Enthusiast',
+      'Test Automation Engineer',
+      'Healthcare Tech Specialist',
+    ];
+    const el = document.getElementById('typewriter-text');
+    let roleIndex = 0, charIndex = 0, deleting = false;
+
+    function type() {
+      const current = roles[roleIndex];
+      if (!deleting) {
+        el.textContent = current.slice(0, ++charIndex);
+        if (charIndex === current.length) {
+          setTimeout(() => { deleting = true; type(); }, 2000);
+          return;
+        }
+      } else {
+        el.textContent = current.slice(0, --charIndex);
+        if (charIndex === 0) {
+          deleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+        }
+      }
+      setTimeout(type, deleting ? 45 : 80);
+    }
+    type();
+  })();
+
+  // ===== FLOATING TECH WORDS CANVAS =====
+  (function() {
+    const canvas = document.getElementById('techCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const words = [
+      '.NET 8', 'Angular', 'TypeScript', 'C#', 'PostgreSQL',
+      'BigQuery', 'Kubernetes', 'Terraform', 'Helm', 'GCP',
+      'Azure', 'OAuth 2.0', 'Okta', 'Playwright', 'Selenium',
+      'Microservices', 'REST API', 'CI/CD', 'xUnit', 'RxJS',
+      'Docker', 'SQL Server', 'MongoDB', 'Entity Framework',
+      'Claude AI', 'Copilot', 'SOLID', 'DevOps', 'Agile',
+      'ASP.NET', 'Web API', 'MUI', 'PrimeNG', 'GitOps',
+      'Healthcare', 'HIPAA', 'HL7', 'FHIR', 'NUnit',
+    ];
+
+    const COLORS = [
+      'rgba(16,185,129,',   // emerald
+      'rgba(245,158,11,',   // amber
+      'rgba(99,179,237,',   // blue
+      'rgba(167,139,250,',  // purple
+    ];
+
+    const particles = [];
+    const COUNT = 38;
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function rand(min, max) { return Math.random() * (max - min) + min; }
+
+    function createParticle(initial) {
+      const word = words[Math.floor(Math.random() * words.length)];
+      const fontSize = rand(10, 18);
+      const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const opacity = rand(0.04, 0.11);
+      return {
+        word,
+        x: initial ? rand(0, canvas.width) : rand(-100, canvas.width + 100),
+        y: initial ? rand(0, canvas.height) : canvas.height + 30,
+        vx: rand(-0.18, 0.18),
+        vy: rand(-0.35, -0.1),
+        fontSize,
+        color,
+        opacity,
+        targetOpacity: opacity,
+        rotation: rand(-0.3, 0.3),
+        rotationSpeed: rand(-0.001, 0.001),
+        life: 0,
+        maxLife: rand(400, 900),
+      };
+    }
+
+    resize();
+    for (let i = 0; i < COUNT; i++) particles.push(createParticle(true));
+    window.addEventListener('resize', resize);
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((p, i) => {
+        p.life++;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.rotationSpeed;
+
+        // Fade in / fade out
+        const halfLife = p.maxLife / 2;
+        let alpha;
+        if (p.life < 80) {
+          alpha = (p.life / 80) * p.targetOpacity;
+        } else if (p.life > p.maxLife - 80) {
+          alpha = ((p.maxLife - p.life) / 80) * p.targetOpacity;
+        } else {
+          alpha = p.targetOpacity;
+        }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.font = `${p.fontSize}px 'Fira Code', monospace`;
+        ctx.fillStyle = p.color + alpha + ')';
+        ctx.fillText(p.word, 0, 0);
+        ctx.restore();
+
+        // Reset when off screen or life ends
+        if (p.life >= p.maxLife || p.y < -40 || p.x < -150 || p.x > canvas.width + 150) {
+          particles[i] = createParticle(false);
+        }
+      });
+
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  })();
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Scroll to top button
+  window.addEventListener('scroll', () => {
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Toggle project blocks
+  function toggleProject(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.chevron');
+    body.classList.toggle('open');
+    chevron.classList.toggle('open');
+  }
+
+  // Animate stat numbers
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const duration = 1500;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const value = Math.floor(progress * target);
+      el.textContent = value + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(document.querySelectorAll('.stat-num')[0], 6, '+');
+        animateCounter(document.querySelectorAll('.stat-num')[1], 3);
+        animateCounter(document.querySelectorAll('.stat-num')[2], 2);
+        document.querySelectorAll('.stat-num')[3].textContent = '15K+';
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+  statsObserver.observe(document.getElementById('stats'));
+</script>
+
+</body>
+</html>
